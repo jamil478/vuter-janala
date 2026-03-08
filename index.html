@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamil | Executive Bento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;700&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #D4AF37; /* Gold Accent */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 30px;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+            background: rgba(212, 175, 55, 0.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Bento Grid Layout Logic */
+        .large { grid-column: span 2; grid-row: span 2; }
+        .tall { grid-row: span 2; }
+        .wide { grid-column: span 2; }
+
+        .card h2 { font-size: 1.2rem; font-weight: 600; color: var(--accent); letter-spacing: 1px; }
+        .card p { font-size: 0.9rem; color: #888; margin-top: 10px; line-height: 1.5; }
+
+        /* Icon or Image Placeholder */
+        .circle-glow {
+            width: 50px; height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            filter: blur(30px);
+            opacity: 0.3;
+            position: absolute;
+            top: -10px; right: -10px;
+        }
+
+        .btn-premium {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            align-self: flex-start;
+        }
+
+        .btn-premium:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bento-container {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+            .large, .wide, .tall { grid-column: span 2; grid-row: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bento-container">
+        <div class="card large">
+            <div class="circle-glow"></div>
+            <div>
+                <p style="text-transform: uppercase; letter-spacing: 4px; font-size: 0.7rem; margin-bottom: 10px;">Portfolio 2026</p>
+                <h2 style="font-size: 2.5rem; color: #fff;">JAMIL<br><span style="color: var(--accent);">HASAN</span></h2>
+                <p>Crafting high-end digital experiences through code and minimalist design. Based in Bangladesh, serving global elites.</p>
+            </div>
+            <button class="btn-premium">Explore My Work</button>
+        </div>
+
+        <div class="card">
+            <h2>DESIGN</h2>
+            <p>Glassmorphism & High-End UI/UX.</p>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 8px; height: 8px; background: #00ff00; border-radius: 50%; box-shadow: 0 0 10px #00ff00;"></div>
+                <span style="font-size: 0.8rem; color: #fff;">Available for Projects</span>
+            </div>
+            <p style="font-size: 0.7rem;">Currently taking on high-end SaaS designs.</p>
+        </div>
+
+        <div class="card wide">
+            <form action="https://formspree.io/f/mqeykjjd" method="POST" style="display: flex; gap: 10px; align-items: center; width: 100%;">
+                <input type="text" name="note" placeholder="Quick Message..." required 
+                       style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 12px; border-radius: 15px; color: #fff; flex: 1; outline: none;">
+                <button type="submit" style="background: var(--accent); border: none; padding: 12px 25px; border-radius: 15px; font-weight: bold; cursor: pointer;">SEND</button>
+            </form>
+            <p style="font-size: 0.7rem; margin-top: 10px;">Direct access to my private inbox.</p>
+        </div>
+    </div>
+
+</body>
+</html>
